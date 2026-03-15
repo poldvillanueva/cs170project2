@@ -1,0 +1,4 @@
+Welcome to Leo's Feature Selection Algorithm. 
+Type in the name of the file to test: Type the number of the alorithm you want to run:
+1) Forward Selection
+2) Backward Elimination
