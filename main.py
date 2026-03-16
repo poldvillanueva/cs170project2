@@ -44,7 +44,7 @@ def forward_selection(data):
     warning = False
     # consecutive_decrease = 0                                                                  # (added just in case ran out of time and followed the early abandoning hint idea) (but i didnt needed it)
 
-    for i in range(1, len(data[0])):                                                            # iterate through each level of the search, adding one feautre per step
+    for i in range(1, len(data[0])):                                                            # iterate through each level of the search, adding one feature per step
         print(f'\nOn the {i}th level of the search tree')
         feature_to_add_at_this_level = None
         best_so_far_accuracy = 0
@@ -61,7 +61,7 @@ def forward_selection(data):
 
         current_set.append(feature_to_add_at_this_level)                                        
 
-        if best_so_far_accuracy > best_overall_accuracy:                                        # update the best overall set if the curret set reaches a new best overall accuracy
+        if best_so_far_accuracy > best_overall_accuracy:                                        # update the best overall set if the current set reaches a new best overall accuracy
             best_overall_accuracy = best_so_far_accuracy
             best_overall_set = list(current_set)
             # consecutive_decrease = 0
@@ -144,7 +144,7 @@ def main():
     filename = input("Welcome to Leo's Feature Selection Algorithm. "               
                  '\nType in the name of the file to test: ') 
     
-    algo = int(input('Type the number of the alorithm you want to run:\n'             
+    algo = int(input('Type the number of the algorithm you want to run:\n'             
                         '1) Forward Selection\n'
                         '2) Backward Elimination\n'))
     data = load(filename)                                                           
