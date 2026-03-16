@@ -38,6 +38,10 @@ def forward_selection(data):
     print(f'Running nearest neighbor with all {len(data[0]) - 1} features, using "leaving-one-out" evaluation, I get an accuracy of {round(beginning_accuracy * 100, 1)}%.')
     print('\nBeginning Search!')
 
+    labels = [row[0] for row in data]                                                           # calculate accuracy with 0 features
+    empty_accuracy = (max(labels.count(1), labels.count(2)) / len(data))
+    print(f'\nRunning nearest neighbor with all 0 features, using "leaving-one-out" evaluation, I get an accuracy of {round(empty_accuracy * 100, 1)}%.')
+
     current_set = []                                                                            # initialize current subset to be empty and best accuracy and set to be 0 and empty 
     best_overall_accuracy = 0   
     best_overall_set = []
@@ -84,6 +88,10 @@ def backward_elimination(data):
     beginning_accuracy = leave_one_out_cross_validation(data, all_features, None)                # calculate initial accuracy using all features for the default performance rate
     print(f'Running nearest neighbor with all {len(data[0]) - 1} features, using "leaving-one-out" evaluation, I get an accuracy of {round(beginning_accuracy * 100, 1)}%.')
     print('\nBeginning Search!')
+
+    labels = [row[0] for row in data]                                                           # calculate accuracy with 0 features
+    empty_accuracy = (max(labels.count(1), labels.count(2)) / len(data))
+    print(f'\nRunning nearest neighbor with all 0 features, using "leaving-one-out" evaluation, I get an accuracy of {round(empty_accuracy * 100, 1)}%.')
 
     current_set = list(all_features)                                                             # initialize current set to be all features and best overall accuracy and set to be the starting default rate and all features
     best_overall_accuracy = beginning_accuracy                                                  
