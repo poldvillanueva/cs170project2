@@ -161,6 +161,4 @@ def main():
     elif algo == 2: 
         backward_elimination(data)
 
-    
-if __name__ == '__main__': 
-    main()
+main()
