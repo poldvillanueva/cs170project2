@@ -1,5 +1,5 @@
 #use datasets small 112 and large 2
-import math     # math and time libraries for distance calc and tracking time
+import math     # math and time for distance calc and tracking time
 import time
 
 
